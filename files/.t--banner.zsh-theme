@@ -1,6 +1,9 @@
 # ===== T--BANNER THEME =====
 # এই ফাইলটি ~/.oh-my-zsh/themes/t--banner.zsh-theme এ কপি হবে
 
+# ===== PROMPT_SUBST সক্রিয় করুন =====
+setopt PROMPT_SUBST   # 👈 এই লাইনটি একদম শুরুতেই থাকতে হবে!
+
 # ===== ইউজারের নাম (ইনস্টলেশনে পরিবর্তন হবে) =====
 USER_BANNER_NAME="TB"
 
