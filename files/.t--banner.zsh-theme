@@ -1,21 +1,22 @@
-# ===== T--BANNER THEME =====
+unsetopt NOTIFY
+set +m
 
-# ===== Username =====
 USER_BANNER_NAME="TB"
 
-# ===== Prompt =====
 local current_dir='%{$fg_bold[red]%}[%{$reset_color%}%~% %{$fg_bold[red]%}]%{$reset_color%}'
+local git_branch='$()%{$reset_color%}'
 
-PROMPT='
-%{$fg_bold[cyan]%} ┌─╼%{$fg_bold[cyan]%}[%{$fg_bold[blue]%} H4CK3R%{$fg_bold[yellow]%}〄%{$fg_bold[green]%}${USER_BANNER_NAME}%{$fg_bold[cyan]%}]%{$fg_bold[cyan]%}-%{$fg_bold[cyan]%}[%{$fg_bold[green]%}%~%{$fg_bold[cyan]%}]%{$reset_color%} ${git_branch}
-%{$fg_bold[cyan]%} └────╼%{$fg_bold[yellow]%} ❯%{$fg_bold[blue]%}❯%{$fg_bold[cyan]%}❯%{$reset_color%} '
+PROMPT="
+%(?,%{$fg_bold[cyan]%} ┌─╼%{$fg_bold[cyan]%}[%{$fg_bold[blue]%}H4CK3R%{$fg_bold[yellow]%}〄%{$fg_bold[green]%}${USER_BANNER_NAME}%{$fg_bold[cyan]%}]%{$fg_bold[cyan]%}-%{$fg_bold[cyan]%}[%{$fg_bold[green]%}%(5~|%-1~/…/%2~|%4~)%{$fg_bold[cyan]%}]%{$reset_color%} ${git_branch}
+%{$fg_bold[cyan]%} └────╼%{$fg_bold[yellow]%} ❯%{$fg_bold[blue]%}❯%{$fg_bold[cyan]%}❯%{$reset_color%} ,%{$fg_bold[cyan]%} ┌─╼%{$fg_bold[cyan]%}[%{$fg_bold[green]%}%(5~|%-1~/…/%2~|%4~)%{$fg_bold[cyan]%}]%{$reset_color%}
+%{$fg_bold[cyan]%} └╼%{$fg_bold[cyan]%} ❯%{$fg_bold[blue]%}❯%{$fg_bold[cyan]%}❯%{$reset_color%} "
 
+ZSH_THEME_GIT_PROMPT_PREFIX="%{$fg_bold[blue]%}["
+ZSH_THEME_GIT_PROMPT_SUFFIX="] %{$reset_color%}"
 
-# ===== Shell options =====
 setopt PROMPT_SUBST
 bindkey '^R' reset-prompt
 
-# ===== Error handler =====
 command_not_found_handler() {
     local g="\033[1;92m"
     local c="\033[1;96m"
@@ -45,7 +46,7 @@ command_not_found_handler() {
     elif [[ -x /usr/share/command-not-found/command-not-found ]]; then
         output=$(/usr/share/command-not-found/command-not-found -- "$1" 2>&1)
     else
-        output="tb: command not found: $1"
+        output="simu: command not found: $1"
     fi
 
 echo "$output" | sed -E \
@@ -63,7 +64,6 @@ echo "$output" | sed -E \
 return 127
 }
 
-# ===== Exit Override =====
 exit() {
     if [[ "$1" == "x" ]]; then
         local g="\033[32m"
@@ -90,7 +90,6 @@ exit() {
     fi
 }
 
-# ===== Command run time =====
 preexec() {
     if [[ $1 =~ ^(bash|sh|python|python3|nano|vim|vi|open|pkg|apt|php) ]] && [[ $(echo $1 | wc -w) -ge 2 ]]; then
         timer=$(date +%s)
@@ -98,6 +97,7 @@ preexec() {
 }
 
 precmd() {
+
     if [ $timer ]; then
         now=$(date +%s)
         elapsed=$((now - timer))
