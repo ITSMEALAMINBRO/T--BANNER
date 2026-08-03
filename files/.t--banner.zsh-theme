@@ -1,29 +1,21 @@
 # ===== T--BANNER THEME =====
-# এই ফাইলটি ~/.oh-my-zsh/themes/t--banner.zsh-theme এ কপি হবে
 
-# ===== PROMPT_SUBST সক্রিয় করুন =====
-setopt PROMPT_SUBST   # 👈 এই লাইনটি একদম শুরুতেই থাকতে হবে!
-
-# ===== ইউজারের নাম (ইনস্টলেশনে পরিবর্তন হবে) =====
+# ===== Username =====
 USER_BANNER_NAME="TB"
 
-# ===== প্রম্পট =====
+# ===== Prompt =====
 local current_dir='%{$fg_bold[red]%}[%{$reset_color%}%~% %{$fg_bold[red]%}]%{$reset_color%}'
-local git_branch='$(git_prompt_info)%{$reset_color%}'
 
 PROMPT='
 %{$fg_bold[cyan]%} ┌─╼%{$fg_bold[cyan]%}[%{$fg_bold[blue]%} H4CK3R%{$fg_bold[yellow]%}〄%{$fg_bold[green]%}${USER_BANNER_NAME}%{$fg_bold[cyan]%}]%{$fg_bold[cyan]%}-%{$fg_bold[cyan]%}[%{$fg_bold[green]%}%~%{$fg_bold[cyan]%}]%{$reset_color%} ${git_branch}
 %{$fg_bold[cyan]%} └────╼%{$fg_bold[yellow]%} ❯%{$fg_bold[blue]%}❯%{$fg_bold[cyan]%}❯%{$reset_color%} '
 
-# ===== Git প্রম্পট =====
-ZSH_THEME_GIT_PROMPT_PREFIX="%{$fg_bold[blue]%}["
-ZSH_THEME_GIT_PROMPT_SUFFIX="] %{$reset_color%}"
 
-# ===== শেল অপশন =====
+# ===== Shell options =====
 setopt PROMPT_SUBST
 bindkey '^R' reset-prompt
 
-# ===== কমান্ড না পেলে এরর হ্যান্ডলার =====
+# ===== Error handler =====
 command_not_found_handler() {
     local g="\033[1;92m"
     local c="\033[1;96m"
@@ -71,7 +63,7 @@ echo "$output" | sed -E \
 return 127
 }
 
-# ===== Exit ওভাররাইড =====
+# ===== Exit Override =====
 exit() {
     if [[ "$1" == "x" ]]; then
         local g="\033[32m"
@@ -98,7 +90,7 @@ exit() {
     fi
 }
 
-# ===== কমান্ড রান টাইম =====
+# ===== Command run time =====
 preexec() {
     if [[ $1 =~ ^(bash|sh|python|python3|nano|vim|vi|open|pkg|apt|php) ]] && [[ $(echo $1 | wc -w) -ge 2 ]]; then
         timer=$(date +%s)
