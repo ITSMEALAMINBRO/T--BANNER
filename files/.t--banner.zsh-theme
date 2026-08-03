@@ -1,20 +1,26 @@
-unsetopt NOTIFY
-set +m
+# ===== T--BANNER THEME =====
+# এই ফাইলটি ~/.oh-my-zsh/themes/t--banner.zsh-theme এ কপি হবে
 
+# ===== ইউজারের নাম (ইনস্টলেশনে পরিবর্তন হবে) =====
+USER_BANNER_NAME="TB"
+
+# ===== প্রম্পট =====
 local current_dir='%{$fg_bold[red]%}[%{$reset_color%}%~% %{$fg_bold[red]%}]%{$reset_color%}'
-local git_branch='$()%{$reset_color%}'
+local git_branch='$(git_prompt_info)%{$reset_color%}'
 
-PROMPT="
-%(?,%{$fg_bold[cyan]%} ┌─╼%{$fg_bold[cyan]%}[%{$fg_bold[blue]%} H4CK3R%{$fg_bold[yellow]%}〄%{$fg_bold[green]%}ANONYMOUS%{$fg_bold[cyan]%}]%{$fg_bold[cyan]%}-%{$fg_bold[cyan]%}[%{$fg_bold[green]%}%(5~|%-1~/…/%2~|%4~)%{$fg_bold[cyan]%}]%{$reset_color%} ${git_branch}
-%{$fg_bold[cyan]%} └────╼%{$fg_bold[yellow]%} ❯%{$fg_bold[blue]%}❯%{$fg_bold[cyan]%}❯%{$reset_color%} ,%{$fg_bold[cyan]%} ┌─╼%{$fg_bold[cyan]%}[%{$fg_bold[green]%}%(5~|%-1~/…/%2~|%4~)%{$fg_bold[cyan]%}]%{$reset_color%}
-%{$fg_bold[cyan]%} └╼%{$fg_bold[cyan]%} ❯%{$fg_bold[blue]%}❯%{$fg_bold[cyan]%}❯%{$reset_color%} "
+PROMPT='
+%{$fg_bold[cyan]%} ┌─╼%{$fg_bold[cyan]%}[%{$fg_bold[blue]%} H4CK3R%{$fg_bold[yellow]%}〄%{$fg_bold[green]%}${USER_BANNER_NAME}%{$fg_bold[cyan]%}]%{$fg_bold[cyan]%}-%{$fg_bold[cyan]%}[%{$fg_bold[green]%}%~%{$fg_bold[cyan]%}]%{$reset_color%} ${git_branch}
+%{$fg_bold[cyan]%} └────╼%{$fg_bold[yellow]%} ❯%{$fg_bold[blue]%}❯%{$fg_bold[cyan]%}❯%{$reset_color%} '
 
+# ===== Git প্রম্পট =====
 ZSH_THEME_GIT_PROMPT_PREFIX="%{$fg_bold[blue]%}["
 ZSH_THEME_GIT_PROMPT_SUFFIX="] %{$reset_color%}"
 
+# ===== শেল অপশন =====
 setopt PROMPT_SUBST
 bindkey '^R' reset-prompt
 
+# ===== কমান্ড না পেলে এরর হ্যান্ডলার =====
 command_not_found_handler() {
     local g="\033[1;92m"
     local c="\033[1;96m"
@@ -62,6 +68,7 @@ echo "$output" | sed -E \
 return 127
 }
 
+# ===== Exit ওভাররাইড =====
 exit() {
     if [[ "$1" == "x" ]]; then
         local g="\033[32m"
@@ -88,6 +95,7 @@ exit() {
     fi
 }
 
+# ===== কমান্ড রান টাইম =====
 preexec() {
     if [[ $1 =~ ^(bash|sh|python|python3|nano|vim|vi|open|pkg|apt|php) ]] && [[ $(echo $1 | wc -w) -ge 2 ]]; then
         timer=$(date +%s)
@@ -95,7 +103,6 @@ preexec() {
 }
 
 precmd() {
-
     if [ $timer ]; then
         now=$(date +%s)
         elapsed=$((now - timer))
