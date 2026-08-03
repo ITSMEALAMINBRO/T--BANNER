@@ -390,7 +390,9 @@ setupx() {
         echo
         sleep 3
         cd "$HOME"
-        rm -rf "$HOME/T--BANNER"
+
+
+        
         kill -9 $PPID 2>/dev/null
         exit 0
     else
