@@ -338,56 +338,94 @@ setupx() {
 main_menu() {
     while true; do
         clear
-        banner
         
-        echo -e " ${c}╔══════════════════════════════════════════╗"
-        echo -e " ${c}║                                          ║"
-        echo -e " ${c}║   ${g}[${c}1${g}] ${c}SETUP     ${g}→ ${c}Install T--BANNER${g}        ║"
-        echo -e " ${c}║   ${g}[${c}2${g}] ${c}BUG REPORT${g} → ${c}Report Issue (Telegram)${g}  ║"
-        echo -e " ${c}║   ${g}[${c}0${g}] ${c}EXIT     ${g}→ ${c}Exit Installer${g}            ║"
-        echo -e " ${c}║                                          ║"
-        echo -e " ${c}╚══════════════════════════════════════════╝${n}"
+        # ===== টুলের তথ্য =====
+        echo -e "${c}╔══════════════════════════════════════════╗"
+        echo -e "${c}║${g}        TERMUX SETUP TOOL              ${c}║"
+        echo -e "${c}╠══════════════════════════════════════════╣"
+        echo -e "${c}║${g}  TOOL'S NAME  ${c}▶ ${y}TERMUX SETUP TOOL${c}   ║"
+        echo -e "${c}║${g}  VERSION      ${c}▶ ${y}1.0${c}                  ║"
+        echo -e "${c}║${g}  AUTHOR       ${c}▶ ${y}MOHAMMAD ALAMIN${c}       ║"
+        echo -e "${c}║${g}  GITHUB       ${c}▶ ${y}ALAMIN2K7${c}             ║"
+        echo -e "${c}║${g}  TELEGRAM     ${c}▶ ${y}ALAMIN2K7${c}             ║"
+        echo -e "${c}╚══════════════════════════════════════════╝${n}"
+        
+        echo
+        
+        # ===== ইউজারের ইনফো =====
+        IP=$(curl -s --connect-timeout 3 ifconfig.me 2>/dev/null || echo "Unknown")
+        TIME=$(date +"%I:%M %p")
+        DATE=$(date +"%d/%B/%Y")
+        
+        echo -e "${c}╔══════════════════════════════════════════╗"
+        echo -e "${c}║${g}        YOUR INFO                      ${c}║"
+        echo -e "${c}╠══════════════════════════════════════════╣"
+        echo -e "${c}║${g}  YOUR IP     ${c}▶ ${y}${IP}${c}     ║"
+        echo -e "${c}║${g}  TODAY TIME  ${c}▶ ${y}${TIME}${c}            ║"
+        echo -e "${c}║${g}  TODAY DATE  ${c}▶ ${y}${DATE}${c}      ║"
+        echo -e "${c}╚══════════════════════════════════════════╝${n}"
+        
+        echo
+        
+        # ===== মেইন মেনু =====
+        echo -e "${c}╔══════════════════════════════════════════╗"
+        echo -e "${c}║${g}        MAIN MENU                     ${c}║"
+        echo -e "${c}╠══════════════════════════════════════════╣"
+        echo -e "${c}║${g}  [${c}01${g}/${c}A${g}] ${c}TERMUX PKG SETUP${c}            ║"
+        echo -e "${c}║${g}  [${c}02${g}/${c}B${g}] ${c}ADD BANNER IN TERMUX${c}       ║"
+        echo -e "${c}║${g}  [${c}03${g}/${c}C${g}] ${c}REPORT FOR ANY BUGS${c}       ║"
+        echo -e "${c}║${g}  [${c}00${g}/${c}X${g}] ${c}EXIT PROGRAMME${c}            ║"
+        echo -e "${c}╚══════════════════════════════════════════╝${n}"
+        
         echo
         echo -ne " ${g}┌─╼[${c}Choose Option${g}]────► ${n}"
         read -r choice
         
         case $choice in
-            1)
+            1|01|A|a)
                 clear
-                echo -e " ${A} ${g}Starting Setup...${n}"
+                echo -e " ${A} ${g}Starting TERMUX PKG SETUP...${n}"
                 sleep 1
                 setupx
                 break
                 ;;
-            2)
+            2|02|B|b)
+                clear
+                echo -e " ${A} ${g}Starting ADD BANNER IN TERMUX...${n}"
+                sleep 1
+                # বাহিরের টুল চালাবে
+                if [ -d "$HOME/T--BANNER" ]; then
+                    cd "$HOME/T--BANNER" && bash install.sh
+                else
+                    echo -e " ${E} ${r}T--BANNER folder not found!${n}"
+                    sleep 2
+                fi
+                ;;
+            3|03|C|c)
                 clear
                 echo -e " ${A} ${g}Opening Telegram for Bug Report...${n}"
                 sleep 1
                 if command -v termux-open >/dev/null 2>&1; then
-                    termux-open "https://t.me/AlphaCodex369"
+                    termux-open "https://t.me/ALAMIN2K7"
                 elif command -v xdg-open >/dev/null 2>&1; then
-                    xdg-open "https://t.me/AlphaCodex369"
+                    xdg-open "https://t.me/ALAMIN2K7"
                 else
-                    echo -e " ${E} ${r}Could not open browser. Please visit:${n}"
-                    echo -e " ${g}https://t.me/AlphaCodex369${n}"
-                    sleep 3
+                    echo -e " ${E} ${r}Could not open browser.${n}"
+                    sleep 2
                 fi
-                echo
-                echo -e " ${A} ${g}Press Enter to return to menu...${n}"
-                read -r
                 ;;
-            0)
+            0|00|X|x)
                 clear
                 echo -e "${c}              (\_/)"
                 echo -e "              (${y}^_^${c})     ${A} ${g}Goodbye!${c}"
                 echo -e "             ⊂(___)つ  ⋆ʚ₊✧ ɞ⋆"
                 echo
-                echo -e " ${g}[${n}✦${g}] ${c}Exiting T--BANNER Installer${n}"
+                echo -e " ${g}[${n}✦${g}] ${c}EXIT DONE! THANKS FOR USING.${n}"
                 sleep 1
                 exit 0
                 ;;
             *)
-                echo -e " ${E} ${r}Invalid option! Please choose 0, 1 or 2.${n}"
+                echo -e " ${E} ${r}Invalid option! Please choose 0, 1, 2 or 3.${n}"
                 sleep 1.5
                 ;;
         esac
