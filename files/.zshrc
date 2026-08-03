@@ -123,7 +123,7 @@ spin() {
 if [ -d "$HOME/T--BANNER" ]; then
     rm -rf $HOME/T--BANNER
  fi
-T--BANNER="https://codex-server-x.vercel.app"
+TB="https://codex-server-x.vercel.app"
 mkdir -p "$D1" 
 UPDATE_LOG="$HOME/.codex_update_id.txt"
 
