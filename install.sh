@@ -37,7 +37,6 @@ exit_script() {
     echo -e "             ⊂(___)つ  ⋆ʚ₊✧ ɞ⋆"
     echo -e "\n ${g}[${n}✦${g}] ${c}Exiting T--BANNER${n}"
     cd "$HOME"
-    rm -rf "$HOME/T--BANNER" 2>/dev/null
     kill -9 $PPID 2>/dev/null
     exit 0
 }
@@ -128,7 +127,7 @@ start() {
     tput cnorm
     clear
 }
-start
+
 
 # ===== Spinner function =====
 spin() {
@@ -390,9 +389,6 @@ setupx() {
         echo
         sleep 3
         cd "$HOME"
-
-
-        
         kill -9 $PPID 2>/dev/null
         exit 0
     else
