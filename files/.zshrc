@@ -238,7 +238,7 @@ draw_dashboard() {
     PUT 12 1
     local ads1=""
     if command -v curl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
-        ads1=$(curl -s --connect-timeout 2 "$T--BANNER/ads" | jq -r '.message' 2>/dev/null)
+        ads1=$(curl -s --connect-timeout 2 "$TB/ads" | jq -r '.message' 2>/dev/null)
     fi
 
     if [ -z "$ads1" ] || [ "$ads1" = "null" ]; then
