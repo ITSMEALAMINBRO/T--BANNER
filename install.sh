@@ -63,72 +63,6 @@ fi
 
 trap exit_script SIGINT SIGTSTP
 
-# ===== Start animation =====
-start() {
-    clear
-    tput civis
-    LIME='\e[38;5;154m'
-    C='\e[38;5;51m'
-    BLINK='\e[5m'
-    N='\e[0m'
-    TOTAL_CHARS=0
-    texts=(
-        "⚡ T--BANNER INSTALLER STARTED ⚡"
-        "🔧 Preparing your system..."
-        "📦 Installing packages..."
-        "✨ Almost done..."
-        "🚀 T--BANNER is ready!"
-    )
-    for t in "${texts[@]}"; do
-        TOTAL_CHARS=$((TOTAL_CHARS + ${#t}))
-    done
-    CURRENT_CHAR=0
-    
-    update_progress() {
-        local percentage=$(( CURRENT_CHAR * 100 / TOTAL_CHARS ))
-        [ "$percentage" -gt 100 ] && percentage=100
-        local term_width=$(tput cols)
-        local bar_width=$((term_width - 20))
-        [ "$bar_width" -gt 50 ] && bar_width=50
-        local padding=$(( (term_width - bar_width - 10) / 2 ))
-        local filled=$(( percentage * bar_width / 100 ))
-        local empty=$(( bar_width - filled ))
-        local f_bar=$(printf "%${filled}s" "")
-        local e_bar=$(printf "%${empty}s" "")
-        tput sc
-        tput cup 2 0
-        tput el
-        printf "%${padding}s${LIME}[\e[48;5;154m%s\e[0m\e[48;5;236m%s\e[0m${LIME}] ${C}%3d%%${N}" "" "$f_bar" "$e_bar" "$percentage"
-        tput rc
-    }
-    
-    type_effect() {
-        local text="$1"
-        local delay="$2"
-        local term_width=$(tput cols)
-        local text_length=${#text}
-        local padding=$(( (term_width - text_length) / 2 ))
-        printf "%${padding}s" ""
-        for ((i=0; i<${#text}; i++)); do
-            CURRENT_CHAR=$((CURRENT_CHAR + 1))
-            update_progress
-            printf "${LIME}${BLINK}${text:$i:1}${N}"
-            sleep "$delay"
-        done
-        echo
-        echo
-    }
-    tput cup 5 0
-    for text in "${texts[@]}"; do
-        type_effect "$text" 0.02
-        sleep 0.1
-    done
-    sleep 1
-    tput cnorm
-    clear
-}
-
-
 # ===== Spinner function =====
 spin() {
     echo
@@ -275,7 +209,7 @@ banner() {
 }
 
 # ===== Enter the username =====
-donotchange() {
+username() {
     clear
     echo
     echo -e "${c}              (\_/)"
@@ -382,7 +316,7 @@ setupx() {
             setup_linux_paths
         fi
         
-        donotchange
+        username
         clear
         banner
         echo -e " ${C} ${c}Type ${g}exit ${c}and restart your terminal!${n}"
@@ -400,6 +334,66 @@ setupx() {
     fi
 }
 
+# ===== Main Menu =====
+main_menu() {
+    while true; do
+        clear
+        banner
+        
+        echo -e " ${c}╔══════════════════════════════════════════╗"
+        echo -e " ${c}║                                          ║"
+        echo -e " ${c}║   ${g}[${c}1${g}] ${c}SETUP     ${g}→ ${c}Install T--BANNER${g}        ║"
+        echo -e " ${c}║   ${g}[${c}2${g}] ${c}BUG REPORT${g} → ${c}Report Issue (Telegram)${g}  ║"
+        echo -e " ${c}║   ${g}[${c}0${g}] ${c}EXIT     ${g}→ ${c}Exit Installer${g}            ║"
+        echo -e " ${c}║                                          ║"
+        echo -e " ${c}╚══════════════════════════════════════════╝${n}"
+        echo
+        echo -ne " ${g}┌─╼[${c}Choose Option${g}]────► ${n}"
+        read -r choice
+        
+        case $choice in
+            1)
+                clear
+                echo -e " ${A} ${g}Starting Setup...${n}"
+                sleep 1
+                setupx
+                break
+                ;;
+            2)
+                clear
+                echo -e " ${A} ${g}Opening Telegram for Bug Report...${n}"
+                sleep 1
+                if command -v termux-open >/dev/null 2>&1; then
+                    termux-open "https://t.me/AlphaCodex369"
+                elif command -v xdg-open >/dev/null 2>&1; then
+                    xdg-open "https://t.me/AlphaCodex369"
+                else
+                    echo -e " ${E} ${r}Could not open browser. Please visit:${n}"
+                    echo -e " ${g}https://t.me/AlphaCodex369${n}"
+                    sleep 3
+                fi
+                echo
+                echo -e " ${A} ${g}Press Enter to return to menu...${n}"
+                read -r
+                ;;
+            0)
+                clear
+                echo -e "${c}              (\_/)"
+                echo -e "              (${y}^_^${c})     ${A} ${g}Goodbye!${c}"
+                echo -e "             ⊂(___)つ  ⋆ʚ₊✧ ɞ⋆"
+                echo
+                echo -e " ${g}[${n}✦${g}] ${c}Exiting T--BANNER Installer${n}"
+                sleep 1
+                exit 0
+                ;;
+            *)
+                echo -e " ${E} ${r}Invalid option! Please choose 0, 1 or 2.${n}"
+                sleep 1.5
+                ;;
+        esac
+    done
+}
+
 # ===== Script start =====
 clear
 echo -e "${g}╔════════════════════════════════════╗"
@@ -408,5 +402,4 @@ echo -e "${g}║   ${y}Starting in 3 seconds... ${g}        ║"
 echo -e "${g}╚════════════════════════════════════╝${n}"
 sleep 3
 
-# Start installation directly
-setupx
+main_menu
